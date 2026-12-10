@@ -1,0 +1,1 @@
+powershell -Command "$utf8NoBom = New-Object System.Text.UTF8Encoding $false; [System.IO.File]::WriteAllText('firestore.rules', \"rules_version = '2';`nservice cloud.firestore {`n  match /databases/{database}/documents {`n    match /{document=**} {`n      allow read, write: if true;`n    }`n  }`n}\", $utf8NoBom)"
